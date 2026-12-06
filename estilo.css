@@ -115,6 +115,7 @@ main { max-width: 580px; margin: 0 auto; padding: 18px 16px 40px; display: flex;
 @keyframes ola { from { transform: translateX(0); } to { transform: translateX(-60px); } }
 @media (prefers-reduced-motion: reduce) { .ola { animation: none; } }
 .tanque-datos { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.llene { align-self: flex-start; margin-top: 8px; }
 .etiqueta { font-size: 13px; color: var(--suave); font-weight: 600; }
 .cifra { font-size: 46px; font-weight: 700; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 .cifra small { font-size: 20px; margin-left: 3px; color: var(--suave); font-weight: 600; }

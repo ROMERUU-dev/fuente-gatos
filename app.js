@@ -184,14 +184,21 @@ function pintarTanque() {
   const r = E.reporte;
   if (!r) { $('litros').textContent = '—'; $('nivel_sub').textContent = 'Esperando el primer reporte de la fuente.'; return; }
   const cap = r.cap || 3000;
-  $('litros').textContent = r.nivel === null ? '—' : litros(r.nivel);
+  // Contando bebidas (celdas con deriva): el nivel es una cuenta, no una medida.
+  const contando = r.celdas === 1;
+  $('litros').textContent = r.nivel === null ? '—' : (contando ? '≈' : '') + litros(r.nivel);
   const f = r.nivel === null ? 0 : Math.max(0, Math.min(1.04, r.nivel / cap));
   $('agua_g').style.transform = `translateY(${142 - f * 134 - 3}px)`;
   let sub = `de ${litros(cap)} L`;
   if (r.fuera) sub = 'El tanque está fuera de la base';
-  else if (r.nivel === null) sub = 'Sin nivel: rellénala a ojo';
+  else if (r.nivel === null) sub = contando ? 'Falta decirle cuánta agua tiene: toca «La llené»' : 'Sin nivel: rellénala a ojo';
+  else if (contando) sub += ' · contando lo que beben';
   else if (r.conf !== null && r.conf < 3) sub += ' · lectura dudosa';
   $('nivel_sub').textContent = sub;
+  const avisando = (E.ordenes || []).some(o => o.tipo === 'nivel');
+  $('b_llene').hidden = !contando;
+  $('b_llene').disabled = avisando;
+  $('b_llene').textContent = avisando ? 'Avisándole a la fuente…' : 'La llené';
   const b = r.bomba || {};
   $('bomba_linea').className = 'bomba-linea' + (b.on ? ' on' : '');
   const razon = b.razon || '';
@@ -331,6 +338,10 @@ async function ordenar(o) {
 }
 $('b_pausa').addEventListener('click', () => ordenar({ tipo: 'pausa', min: 30 }));
 $('b_reanudar').addEventListener('click', () => ordenar({ tipo: 'reanudar' }));
+$('b_llene').addEventListener('click', () => {
+  const cap = (E.reporte && E.reporte.cap) || 3000;
+  if (confirm(`¿La llenaste hasta ${litros(cap)} L?`)) ordenar({ tipo: 'nivel' });
+});
 
 function pintarPie() {
   const r = E.reporte;
