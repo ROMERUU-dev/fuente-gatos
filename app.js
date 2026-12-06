@@ -355,7 +355,13 @@ function pintarPie() {
   $('pie_txt').textContent = partes.join(' · ');
   const h = $('horas');
   if (document.activeElement !== h) h.value = E.ajustes.horas_sin_beber;
+  $('av_bebidas').checked = !!E.ajustes.avisar_bebidas;
 }
+
+$('av_bebidas').addEventListener('change', async () => {
+  try { await api('/v1/ajustes', { json: { avisar_bebidas: $('av_bebidas').checked } }); await actualizar(); }
+  catch (e) { alert(e.message); }
+});
 
 $('horas').addEventListener('change', async () => {
   const v = Math.max(0, Math.min(72, Math.round(Number($('horas').value) || 0)));
