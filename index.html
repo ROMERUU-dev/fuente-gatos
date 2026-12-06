@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fuente</title>
+<meta name="description" content="La fuente de agua de los gatos: nivel, bebidas y avisos.">
+<meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Fuente">
+<link rel="stylesheet" href="estilo.css">
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<section id="entrar" class="vista-entrar" hidden>
+  <form id="f_entrar" class="tarjeta entrar">
+    <img src="iconos/icono.svg" alt="" class="entrar-icono">
+    <h1>Fuente</h1>
+    <p class="sub">El agua de los gatos, desde donde estés.</p>
+    <label class="campo-solo">
+      <span>Contraseña</span>
+      <input id="clave" type="password" autocomplete="current-password" required>
+    </label>
+    <button class="boton" type="submit">Entrar</button>
+    <p id="entrar_err" class="error" role="alert"></p>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <header class="barra">
+    <div>
+      <h1>Fuente</h1>
+      <p id="conexion" class="conexion"><span class="punto"></span><span id="conexion_txt">Conectando…</span></p>
+    </div>
+    <button id="b_instalar" class="boton-sec chico" hidden>Instalar app</button>
+  </header>
+
+  <div id="avisos" class="avisos"></div>
+
+  <section class="tarjeta tanque" aria-label="Nivel del agua">
+    <svg class="vaso" viewBox="0 0 120 150" aria-hidden="true">
+      <defs>
+        <clipPath id="recorte"><rect x="8" y="8" width="104" height="134" rx="24"/></clipPath>
+        <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color: var(--agua-1)"/>
+          <stop offset="1" style="stop-color: var(--agua-2)"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#recorte)">
+        <rect x="8" y="8" width="104" height="134" class="vaso-fondo"/>
+        <g id="agua_g" class="agua-g">
+          <path class="ola ola-atras" d="M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6 V220 H0 Z"/>
+          <path class="ola" d="M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6 V220 H0 Z" fill="url(#agua)"/>
+        </g>
+      </g>
+      <rect x="8" y="8" width="104" height="134" rx="24" class="vaso-borde"/>
+    </svg>
+    <div class="tanque-datos">
+      <p class="etiqueta">Agua en el tanque</p>
+      <p class="cifra"><span id="litros">—</span><small>L</small></p>
+      <p id="nivel_sub" class="sub"></p>
+      <p id="bomba_linea" class="bomba-linea"><span class="punto"></span><span id="bomba_txt"></span></p>
+    </div>
+  </section>
+
+  <h2 class="seccion">Gatos</h2>
+  <div id="gatos" class="gatos"></div>
+
+  <section class="tarjeta">
+    <div class="cabeza">
+      <h2>Nivel del agua</h2>
+      <div class="pestanas" id="rango" role="tablist">
+        <button data-r="1" class="activo" role="tab">24 h</button>
+        <button data-r="7" role="tab">7 días</button>
+        <button data-r="30" role="tab">30 días</button>
+      </div>
+    </div>
+    <div class="grafica-caja">
+      <canvas id="grafica" height="220"></canvas>
+      <div id="punto_info" class="punto-info" hidden></div>
+    </div>
+    <div id="leyenda" class="leyenda"></div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Hoy</h2>
+    <ul id="bebidas" class="lista"></ul>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Bomba</h2>
+    <div id="modos" class="segmentos"></div>
+    <div class="fila">
+      <button id="b_pausa" class="boton-sec">Pausar 30 min</button>
+      <button id="b_reanudar" class="boton-sec" hidden>Reanudar</button>
+    </div>
+    <p id="orden_txt" class="sub"></p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Avisos al celular</h2>
+    <p id="push_txt" class="sub"></p>
+    <div class="fila">
+      <button id="b_push" class="boton" hidden>Activar avisos</button>
+      <button id="b_probar" class="boton-sec" hidden>Mandar uno de prueba</button>
+      <button id="b_push_quitar" class="boton-sec" hidden>Desactivar</button>
+    </div>
+    <label class="campo">
+      <span>Avisar si un gato no bebe en</span>
+      <span class="horas"><input id="horas" type="number" min="0" max="72" inputmode="numeric"> h</span>
+    </label>
+    <p class="sub chiquito">Con 0 no avisa. Sólo cuentan las bebidas en las que se leyó su collar.</p>
+  </section>
+
+  <footer class="pie">
+    <p id="pie_txt"></p>
+    <button id="b_salir" class="enlace">Cerrar sesión</button>
+  </footer>
+  <input type="file" id="foto_in" accept="image/*" hidden>
+</main>
+
+</body>
+</html>
