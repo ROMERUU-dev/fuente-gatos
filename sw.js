@@ -1,5 +1,5 @@
 // Service worker: guarda la página para abrir rápido (y sin red) y muestra los avisos push.
-const CACHE = 'fuente-v2';
+const CACHE = 'fuente-v3';
 const BASE = ['./', 'index.html', 'estilo.css', 'app.js', 'config.js', 'manifest.webmanifest',
   'iconos/icono.svg', 'iconos/icono-192.png', 'iconos/insignia-96.png'];
 
