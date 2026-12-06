@@ -189,6 +189,7 @@ function pintarTanque() {
   $('agua_g').style.transform = `translateY(${142 - f * 134 - 3}px)`;
   let sub = `de ${litros(cap)} L`;
   if (r.fuera) sub = 'El tanque está fuera de la base';
+  else if (r.nivel === null) sub = 'Sin nivel: rellénala a ojo';
   else if (r.conf !== null && r.conf < 3) sub += ' · lectura dudosa';
   $('nivel_sub').textContent = sub;
   const b = r.bomba || {};
